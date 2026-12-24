@@ -1,0 +1,2 @@
+{"bundle":"t001_alligator_log_vs_slr","source_file":"Project.sas","source_blob_sha":"7c6f66099fb750298a0bcff5711d011a6a98a311","source_commit":"4c9b0d05a1af0325e6559c0a9c5345691dad01eb",
+"notes":"Log-transformed vs simple linear regression on 6 inline alligator points; only edit is a ';' added after the datalines block so the DATA step ends before PROC MEANS."}

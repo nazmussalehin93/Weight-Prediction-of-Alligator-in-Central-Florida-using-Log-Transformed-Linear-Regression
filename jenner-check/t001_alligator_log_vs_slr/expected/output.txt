@@ -1,0 +1,96 @@
+
+                                                  The MEANS Procedure
+
+                                                 Analysis Variable : y
+
+                           N            Mean         Std Dev         Minimum         Maximum
+                           -----------------------------------------------------------------
+                           6       7.2500000       7.3456790       0.1000000      16.0000000
+                           -----------------------------------------------------------------
+
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                 Dependent Variable: y                                                  
+
+                                         Number of Observations Read         6
+                                         Number of Observations Used         6
+
+                                                 Analysis of Variance                        
+
+                                                      Sum of      Mean
+                          Source                 DF    Squares     Square   F Value    Pr > F
+                          ---------------  --------  ---------  ---------  --------  --------
+                          Model                   1  248.63369  248.63369     47.00    0.0024
+                          Error                   4   21.16131    5.29033                    
+                          Corrected Total         5  269.79500                               
+
+                               Root MSE             2.30007    R-Square            0.9216
+                               Dependent Mean       7.25000    Adj R-Sq            0.9020
+                               Coeff Var           31.72512
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -1.88423   1.63003     -1.16    0.3120
+                              x                 1    0.91342   0.13324      6.86    0.0024
+
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: ylog                                                
+
+                                         Number of Observations Read         6
+                                         Number of Observations Used         6
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   1  20.90879  20.90879     58.53    0.0016
+                           Error                   4   1.42896   0.35724                    
+                           Corrected Total         5  22.33775                              
+
+                               Root MSE             0.59770    R-Square            0.9360
+                               Dependent Mean       0.87625    Adj R-Sq            0.9200
+                               Coeff Var           68.21064
+
+                                                  Parameter Estimates                     
+
+                                                   Parameter  Standard                    
+                              Variable         DF   Estimate     Error   t Value  Pr > |t|
+                              ---------  --------  ---------  --------  --------  --------
+                              Intercept         1   -1.77259   0.42358     -4.18    0.0139
+                              x                 1    0.26488   0.03462      7.65    0.0016
+
+
+                                                  The MEANS Procedure
+
+                                                Variable             Sum
+                                                ------------------------
+                                                se           355.1634068
+                                                sto          269.7950000
+                                                ------------------------
+
+
+                                                  The MEANS Procedure
+
+                                                Variable             Sum
+                                                ------------------------
+                                                se            21.1613087
+                                                sto          269.7950000
+                                                ------------------------
+
+
+                               Obs    _TYPE_    _FREQ_       sse1     ssto1     rsquared
+
+                                1        0         6      355.163    269.795    -0.31642
+
+
+                               Obs    _TYPE_    _FREQ_       sse2     ssto2     rsquared
+
+                                1        0         6      21.1613    269.795     0.92157
+
