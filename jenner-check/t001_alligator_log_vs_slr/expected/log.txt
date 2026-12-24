@@ -1,0 +1,143 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data artificial;
+4          input x y;
+5          ylog=log(y);
+6          cards;
+13         ;
+
+NOTE: The data set WORK.ARTIFICIAL has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14         PROC MEANS;
+15         VAR Y;
+16         OUTPUT out=new
+17         mean=ybar;
+18         /*proc print data=new;*/
+19         /*proc print data=artificial;*/
+20         proc reg data=artificial;
+NOTE: There were 6 observations read from the data set WORK.ARTIFICIAL.
+NOTE: The data set WORK.NEW has 1 observations and 3 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+21         model y=x;
+22         output out=b
+23         p=yhat1
+24         r=yresid1;
+25         proc reg data=artificial;
+NOTE: The data set WORK.B has 6 observations and 5 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+26         model ylog=x;
+27         output out=c
+28         p=yhat2
+29         r=yresid2;
+30         /*proc print data=c;*/
+31         /*proc print data=b;*/
+32         data transformed;
+NOTE: The data set WORK.C has 6 observations and 5 variables.
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33         set c;
+34         if(_n_=1) then set new;
+35         loginverse=exp(yhat2);
+36         se=(y-loginverse)**2;
+37         sto=(y-ybar)**2;
+38         data first;
+
+NOTE: There were 6 observations read from the data set WORK.C.
+NOTE: There were 1 observations read from the data set WORK.NEW.
+NOTE: The data set WORK.TRANSFORMED has 6 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+39         set b;
+40         if(_n_=1) then set new;
+41         sto=(y-ybar)**2;
+42         se=(y-yhat1)**2;
+43         proc means data=transformed sum;
+
+NOTE: There were 6 observations read from the data set WORK.B.
+NOTE: There were 1 observations read from the data set WORK.NEW.
+NOTE: The data set WORK.FIRST has 6 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+44         var se sto;
+45         output out=t1 sum=sse1 ssto1;
+46         proc means data=first sum;
+NOTE: There were 6 observations read from the data set WORK.TRANSFORMED.
+NOTE: The data set WORK.T1 has 1 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+47         var se sto;
+48         output out=t2 sum=sse2 ssto2;
+49
+50         /*proc print data=t1;*/
+51         /*proc print data=t2;*/
+52         data newdata;
+NOTE: There were 6 observations read from the data set WORK.FIRST.
+NOTE: The data set WORK.T2 has 1 observations and 4 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53         set t1;
+54         rsquared=1-(sse1/ssto1);
+55         data newdata2;
+
+NOTE: There were 1 observations read from the data set WORK.T1.
+NOTE: The data set WORK.NEWDATA has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56         set t2;
+57         rsquared=1-(sse2/ssto2);
+58         proc print data=newdata;
+
+NOTE: There were 1 observations read from the data set WORK.T2.
+NOTE: The data set WORK.NEWDATA2 has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59         proc print data=newdata2;
+
+NOTE: There were 1 observations read from the data set WORK.NEWDATA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60         run;
+
+NOTE: There were 1 observations read from the data set WORK.NEWDATA2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

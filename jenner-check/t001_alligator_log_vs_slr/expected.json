@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-24T15:10:00Z",
+  "_captured_run_id": "r_a3958a04fd274b419b8d81b72adde350",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.ARTIFICIAL has 6 observations and 3 variables.",
+    "The data set WORK.C has 6 observations and 5 variables.",
+    "The data set WORK.B has 6 observations and 5 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
